@@ -9,10 +9,21 @@
         {
           "key": "Link",
           "value": "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\", </agents.txt>; rel=\"alternate\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\", </leaderboard.json>; rel=\"describedby\"; type=\"application/json\""
-        },
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "missing": [
+        {
+          "type": "host",
+          "value": "leaderboard.delx.ai"
+        }
+      ],
+      "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "all"
+          "value": "noindex, nofollow"
         }
       ]
     },
