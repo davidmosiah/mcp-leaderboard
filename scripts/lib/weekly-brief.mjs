@@ -301,6 +301,10 @@ export function renderEditionHtml(edition) {
   <link rel="alternate" type="application/json" href="${edition.machineUrl}">
   <link rel="alternate" type="application/rss+xml" href="${ORIGIN}/issues/feed.xml" title="MCP Scoreboard Weekly">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" data-async-font>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/directory.css">
   <script type="application/ld+json">
