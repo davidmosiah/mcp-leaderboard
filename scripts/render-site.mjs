@@ -293,6 +293,10 @@ const pageHead = ({ title, description, canonical, structuredData }) => `<!docty
   <meta name="twitter:image" content="${ORIGIN}/assets/og-card.png">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" media="print" data-async-font>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/directory.css">
   <script type="application/ld+json">
@@ -319,9 +323,9 @@ const pageHeader = `<a class="skip-link" href="#main">Skip to content</a>
     </div>
   </nav>
   <header class="site-header">
-    <a class="brand" href="${ORIGIN}/" aria-label="MCP Leaderboard home">
+    <a class="brand" href="${ORIGIN}/">
       <span class="brand-index" aria-hidden="true">MCP<br>01</span>
-      <span class="brand-wordmark"><strong>Leaderboard</strong><small>Registry observatory by Delx</small></span>
+      <span class="brand-wordmark"><strong>Leaderboard</strong> <small>Registry observatory by Delx</small></span>
     </a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="${ORIGIN}/#leaderboard">Leaderboard</a>
@@ -447,7 +451,7 @@ for (let page = 2; page <= pageCount; page += 1) {
   ${pageHeader}
   <main id="main" class="directory-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${ORIGIN}/">MCP Leaderboard</a><span>/</span><span>Page ${page}</span></nav>
-    <section class="ranking-page"><header><p class="eyebrow">The live ranking · page ${page} of ${pageCount}</p><h1>MCP servers ranked ${firstRank}-${lastRank}.</h1><p>${description}</p></header><div class="full-board-wrap"><div class="table-scroll"><table class="full-board"><thead><tr><th scope="col" class="fb-rank">#</th><th scope="col">MCP server (npm)</th><th scope="col">score</th><th scope="col">agent-readiness</th><th scope="col">key checks</th></tr></thead><tbody>${rankingRows(results, start)}</tbody></table></div></div>${pagination(page)}</section>
+    <section class="ranking-page"><header><p class="eyebrow">The live ranking · page ${page} of ${pageCount}</p><h1>MCP servers ranked ${firstRank}-${lastRank}.</h1><p>${description}</p></header><div class="full-board-wrap"><div class="table-scroll" tabindex="0" role="region" aria-label="MCP servers ranked ${firstRank} to ${lastRank}"><table class="full-board"><thead><tr><th scope="col" class="fb-rank">#</th><th scope="col">MCP server (npm)</th><th scope="col">score</th><th scope="col">agent-readiness</th><th scope="col">key checks</th></tr></thead><tbody>${rankingRows(results, start)}</tbody></table></div></div>${pagination(page)}</section>
   </main>
   ${pageFooter}
 </body>
