@@ -4,14 +4,17 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
 const origin = "https://leaderboard.delx.ai";
+const INDEXED_TOP_SERVERS = 200;
 const data = JSON.parse(readFileSync("data/leaderboard.json", "utf8"));
 const scored = (data.results || [])
   .filter((result) => result.status === "scored")
   .sort((a, b) => b.score - a.score || a.npm.localeCompare(b.npm));
+const indexedServers = scored.slice(0, INDEXED_TOP_SERVERS);
+const tailServers = scored.slice(INDEXED_TOP_SERVERS);
 const editionCount = existsSync("data/editions")
   ? readdirSync("data/editions").filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).length
   : 0;
-const expectedCanonicalUrlCount = scored.length + Math.ceil(scored.length / 100) + (editionCount ? editionCount + 1 : 0);
+const expectedCanonicalUrlCount = indexedServers.length + Math.ceil(scored.length / 100) + (editionCount ? editionCount + 1 : 0);
 
 const render = spawnSync(process.execPath, ["scripts/render-site.mjs"], {
   encoding: "utf8"
@@ -48,6 +51,8 @@ const index = secondIndex;
 assertAnalytics(index, "root");
 assert.match(index, /href="\/agents\.txt"/);
 assert.doesNotMatch(index, /GitHub Action/i, "public copy must describe the Grok Cloud refresh");
+assert.doesNotMatch(index, /refreshed weekly/i, "public copy must describe periodic registry snapshots accurately");
+assert.doesNotMatch(index, /href="\/issues\/(?:latest\/)?"/, "internal links must match trailingSlash: false");
 for (const result of scored.slice(0, 100)) {
   assert.match(index, new RegExp(`href="${serverUrl(result.npm).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
 }
@@ -87,7 +92,23 @@ const generatedPages = readdirSync("site/servers", { recursive: true })
 assert.equal(generatedPages.length, scored.length, "one detail page per scored server");
 
 const sitemap = readFileSync("site/sitemap.xml", "utf8");
-for (const result of scored) assert.ok(sitemap.includes(`<loc>${serverUrl(result.npm)}</loc>`), `sitemap missing ${result.npm}`);
+assert.doesNotMatch(sitemap, /<loc>https:\/\/leaderboard\.delx\.ai\/.+\/<\/loc>/, "sitemap must not contain trailing-slash URLs that 308-redirect");
+for (const result of indexedServers) {
+  assert.ok(sitemap.includes(`<loc>${serverUrl(result.npm)}</loc>`), `sitemap missing indexed top server ${result.npm}`);
+}
+for (const result of tailServers) {
+  assert.ok(!sitemap.includes(`<loc>${serverUrl(result.npm)}</loc>`), `sitemap should omit noindex tail server ${result.npm}`);
+}
+if (indexedServers.length > 0) {
+  const topHtml = readFileSync(serverFile(indexedServers[0].npm), "utf8");
+  assert.match(topHtml, /<meta name="robots" content="index, follow, max-image-preview:large">/);
+}
+if (tailServers.length > 0) {
+  for (const sampleTail of [tailServers[0], tailServers.at(-1)]) {
+    const tailHtml = readFileSync(serverFile(sampleTail.npm), "utf8");
+    assert.match(tailHtml, /<meta name="robots" content="noindex, follow">/);
+  }
+}
 const rankingPageCount = Math.ceil(scored.length / 100);
 for (let page = 2; page <= rankingPageCount; page += 1) {
   const path = join("site", "rankings", String(page), "index.html");
@@ -102,6 +123,9 @@ assert.match(robots, /User-agent: OAI-SearchBot\s+Allow: \//);
 
 const llms = readFileSync("site/llms.txt", "utf8");
 assert.doesNotMatch(llms, /GitHub Action/i);
+assert.doesNotMatch(llms, /refreshed weekly/i);
+assert.doesNotMatch(llms, /https:\/\/leaderboard\.delx\.ai\/issues\/(?=\s|$)/);
+assert.match(llms, /https:\/\/leaderboard\.delx\.ai\/issues(?=\s|$)/);
 assert.match(llms, new RegExp(`Scored servers: ${data.counts.scored}`));
 assert.match(llms, /https:\/\/leaderboard\.delx\.ai\/llms-full\.txt/);
 const llmsFull = readFileSync("site/llms-full.txt", "utf8");
@@ -110,9 +134,11 @@ assert.match(llmsFull, new RegExp(serverUrl(scored[0].npm).replace(/[.*+?^${}()|
 
 const agents = readFileSync("site/agents.txt", "utf8");
 assert.match(agents, new RegExp(`HOME ${origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/`));
+assert.match(agents, new RegExp(`LATEST_WEEKLY ${origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/issues/latest\\b`));
+assert.doesNotMatch(agents, /\/issues\/latest\//);
 assert.match(agents, new RegExp(`DATASET ${origin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/leaderboard\\.json`));
 assert.match(agents, /SITEMAP https:\/\/leaderboard\.delx\.ai\/sitemap\.xml/);
 assert.match(agents, new RegExp(`Updated: ${data.generatedAt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
 assert.doesNotMatch(agents, /GitHub Action/i);
 
-console.log(`seo/geo gate: ok (${scored.length} detail pages)`);
+console.log(`seo/geo gate: ok (${scored.length} detail pages, ${indexedServers.length} indexed, ${expectedCanonicalUrlCount} sitemap URLs)`);
