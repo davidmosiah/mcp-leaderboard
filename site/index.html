@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCP Leaderboard — the MCP ecosystem, measured</title>
-  <meta name="description" content="Compare 4246 MCP servers by agent-readiness score, rank and check-level evidence. Built from the official MCP registry and refreshed weekly.">
+  <meta name="description" content="Compare 4246 MCP servers by agent-readiness score, rank and check-level evidence. Periodic registry snapshot (last run: 2026-08-24).">
   <meta name="author" content="David Mosiah">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="color-scheme" content="light">
@@ -85,7 +85,7 @@
         "MCP Leaderboard",
         "Model Context Protocol server ranking"
       ],
-      "description": "A weekly dataset ranking 4246 npm-installable Model Context Protocol servers by agent-readiness. Each server is booted over stdio and measured on schema validity, tool naming, descriptions, annotations, mutation gating, privacy modes, resources, discovery and smoke testing.",
+      "description": "A periodic registry snapshot dataset ranking 4246 npm-installable Model Context Protocol servers by agent-readiness (last run: 2026-08-24). Each server is booted over stdio and measured on schema validity, tool naming, descriptions, annotations, mutation gating, privacy modes, resources, discovery and smoke testing.",
       "url": "https://leaderboard.delx.ai/",
       "sameAs": "https://github.com/davidmosiah/mcp-leaderboard",
       "isBasedOn": "https://registry.modelcontextprotocol.io",
@@ -766,7 +766,7 @@
     </a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="#leaderboard">Ranking</a>
-      <a href="/issues/">Weekly</a>
+      <a href="/issues">Weekly</a>
       <a href="#method">Method</a>
       <a href="#agents">Data</a>
       <a class="nav-mark" href="https://github.com/davidmosiah/mcp-leaderboard">GitHub ↗</a>
@@ -782,7 +782,7 @@
         <p class="hero-text">Every npm-installable server in the official MCP registry, booted over stdio and evaluated against the same ten agent-readiness checks. No popularity proxy. No paid ranking. Just reproducible evidence.</p>
         <div class="hero-actions">
           <a class="button primary" href="#leaderboard">Explore the index <span aria-hidden="true">↓</span></a>
-          <a class="button text-button" href="/issues/latest/">Read the weekly brief <span aria-hidden="true">↗</span></a>
+          <a class="button text-button" href="/issues/latest">Read the latest edition <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -856,7 +856,7 @@
     <section class="weekly-rail" aria-labelledby="weekly-title" data-reveal>
       <div><span class="rail-label">New / MCP Scoreboard Weekly</span><h2 id="weekly-title">A baseline the ecosystem can actually compare against.</h2></div>
       <p>The weekly edition separates methodology changes, package releases, reachability shifts and verified score movement. Directional claims only appear when both runs are comparable.</p>
-      <div class="rail-actions"><a href="/issues/latest/">Latest edition ↗</a><a href="/issues/feed.xml">RSS</a><a href="/issues/latest.json">Evidence JSON</a></div>
+      <div class="rail-actions"><a href="/issues/latest">Latest edition ↗</a><a href="/issues/feed.xml">RSS</a><a href="/issues/latest.json">Evidence JSON</a></div>
     </section>
 
     <section class="leaderboard-section" id="leaderboard" aria-labelledby="leaderboard-title">
@@ -2018,7 +2018,7 @@
       <div class="section-kicker" data-reveal><span>Questions / answers</span><span>Before you trust the index</span></div>
       <h2 id="faq-title" data-reveal>Read the caveats first.</h2>
       <div class="faq-list">
-        <details data-reveal open><summary><span>01</span>How often does the index refresh?</summary><p>A weekly Grok Cloud routine runs the complete corpus in a fresh ephemeral VM. It publishes only after coverage, metadata, weekly-edition and SEO gates pass. This Mac is not part of the scheduled pipeline.</p></details>
+        <details data-reveal open><summary><span>01</span>How often does the index refresh?</summary><p>An isolated Grok Cloud routine runs the complete corpus in a fresh ephemeral VM for periodic registry snapshots and publishes only after coverage, metadata, edition and SEO gates pass. Check the date in the header for the latest completed run.</p></details>
         <details data-reveal><summary><span>02</span>Why are some packages unreachable?</summary><p>Auth gates, startup errors or timeouts can prevent fair inspection. Those packages remain visible in the dataset with an unreachable status rather than receiving a misleading low score.</p></details>
         <details data-reveal><summary><span>03</span>Can a maintainer influence the ranking?</summary><p>Only by changing the public package and improving reproducible evidence. There is no manual score override, paid placement or private credential path.</p></details>
       </div>
@@ -2029,7 +2029,7 @@
 
   <footer class="footer">
     <div class="footer-brand"><span class="brand-index" aria-hidden="true">MCP<br>01</span><p><strong>MCP Leaderboard</strong><br>Independent agent-readiness evidence by Delx.</p></div>
-    <div class="footer-links"><a href="https://delx.ai/">Delx Lab</a><a href="https://delx.ai/solutions/x402-pay-per-result-apis">APIs (x402)</a><a href="https://ontology.delx.ai/docs">Protocol</a><a href="/issues/">Weekly</a><a href="/leaderboard.json">Dataset</a><a href="https://github.com/davidmosiah/mcp-leaderboard">Source</a><a href="https://registry.modelcontextprotocol.io">Registry</a></div>
+    <div class="footer-links"><a href="https://delx.ai/">Delx Lab</a><a href="https://delx.ai/solutions/x402-pay-per-result-apis">APIs (x402)</a><a href="https://ontology.delx.ai/docs">Protocol</a><a href="/issues">Weekly</a><a href="/leaderboard.json">Dataset</a><a href="https://github.com/davidmosiah/mcp-leaderboard">Source</a><a href="https://registry.modelcontextprotocol.io">Registry</a></div>
     <p class="footer-fine">Scored by open-source mcp-scorecard. Agent-readiness is not correctness or security. Always review before production.</p>
   </footer>
   <script src="/assets/site.js" defer></script>

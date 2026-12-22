@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
     <title>MCP Scoreboard Weekly</title>
-    <link>https://leaderboard.delx.ai/issues/</link>
+    <link>https://leaderboard.delx.ai/issues</link>
     <description>Evidence-first weekly changes in MCP agent-readiness, generated from the complete public leaderboard run.</description>
     <language>en</language>
     <lastBuildDate>Mon, 24 Aug 2026 12:38:53 GMT</lastBuildDate>

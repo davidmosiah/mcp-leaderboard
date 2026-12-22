@@ -17,7 +17,8 @@ const issueHtml = latestIssueSlug ? readFileSync(`site/issues/${latestIssueSlug}
 assert.match(html, /data-design="registry-observatory"/);
 assert.match(html, /id="server-search"/);
 assert.match(html, /id="search-results"[^>]*aria-live="polite"/);
-assert.match(html, /href="\/issues\/latest\/"/);
+assert.match(html, /href="\/issues\/latest"/);
+assert.doesNotMatch(html, /href="\/issues\/latest\/"/);
 assert.match(html, /data-live="average"/);
 assert.match(html, /data-live="median"/);
 assert.match(html, /Complete registry run/i);

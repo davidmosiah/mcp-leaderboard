@@ -2,7 +2,7 @@
 
 HOME https://leaderboard.delx.ai/
 RANKINGS https://leaderboard.delx.ai/rankings/2
-LATEST_WEEKLY https://leaderboard.delx.ai/issues/latest/
+LATEST_WEEKLY https://leaderboard.delx.ai/issues/latest
 LATEST_WEEKLY_JSON https://leaderboard.delx.ai/issues/latest.json
 DATASET https://leaderboard.delx.ai/leaderboard.json
 SUMMARY https://leaderboard.delx.ai/llms.txt

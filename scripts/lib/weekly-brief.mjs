@@ -331,7 +331,7 @@ ${jsonForHtml(structuredData)}
       </div>
     </div>
   </nav>
-  <header class="site-header"><a class="brand" href="${ORIGIN}/"><span class="brand-index" aria-hidden="true">MCP<br>01</span><span class="brand-wordmark"><strong>Leaderboard</strong><small>Weekly evidence by Delx</small></span></a><nav class="nav"><a href="${ORIGIN}/">Leaderboard</a><a href="${ORIGIN}/issues/">Weekly</a><a class="nav-mark" href="${edition.machineUrl}">JSON ↗</a></nav></header>
+  <header class="site-header"><a class="brand" href="${ORIGIN}/"><span class="brand-index" aria-hidden="true">MCP<br>01</span><span class="brand-wordmark"><strong>Leaderboard</strong><small>Weekly evidence by Delx</small></span></a><nav class="nav"><a href="${ORIGIN}/">Leaderboard</a><a href="${ORIGIN}/issues">Weekly</a><a class="nav-mark" href="${edition.machineUrl}">JSON ↗</a></nav></header>
   <main id="main" class="directory-main">
     <article class="scorecard-page weekly-edition">
       <header class="scorecard-hero"><div><p class="eyebrow">MCP Scoreboard Weekly · ${esc(edition.kind.replaceAll("_", " "))}</p><h1>${esc(edition.title)}</h1><p>${esc(description)}</p></div><div class="score-orb tier-b"><strong>${edition.ecosystem.averageScore}</strong><span>average /100</span></div></header>

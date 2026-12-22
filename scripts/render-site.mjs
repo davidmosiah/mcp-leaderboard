@@ -15,6 +15,11 @@ import { renderEditionHtml } from "./lib/weekly-brief.mjs";
 
 const ORIGIN = "https://leaderboard.delx.ai";
 const PAGE_SIZE = 100;
+// Keep sitemap and search indexing focused on high-signal pages (root,
+// paginated rankings, editions, and the Top 200 scorecards). Tail scorecards
+// remain reachable at HTTP 200 for internal search, direct links and agents
+// with `noindex, follow` so programmatic thin pages do not dilute crawl budget.
+const INDEXED_TOP_SERVERS = 200;
 const data = JSON.parse(readFileSync("data/leaderboard.json", "utf8"));
 const editionFiles = existsSync("data/editions")
   ? readdirSync("data/editions").filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).sort()
@@ -153,7 +158,7 @@ const rootStructuredData = {
       "@id": `${ORIGIN}/#dataset`,
       name: "MCP Agent-Readiness Leaderboard",
       alternateName: ["MCP Leaderboard", "Model Context Protocol server ranking"],
-      description: `A weekly dataset ranking ${scored.length} npm-installable Model Context Protocol servers by agent-readiness. Each server is booted over stdio and measured on schema validity, tool naming, descriptions, annotations, mutation gating, privacy modes, resources, discovery and smoke testing.`,
+      description: `A periodic registry snapshot dataset ranking ${scored.length} npm-installable Model Context Protocol servers by agent-readiness (last run: ${dateShort}). Each server is booted over stdio and measured on schema validity, tool naming, descriptions, annotations, mutation gating, privacy modes, resources, discovery and smoke testing.`,
       url: `${ORIGIN}/`,
       sameAs: "https://github.com/davidmosiah/mcp-leaderboard",
       isBasedOn: "https://registry.modelcontextprotocol.io",
@@ -223,7 +228,7 @@ swap(
   "coverage progress"
 );
 swap(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${json(rootStructuredData)}\n  </script>`, "root JSON-LD");
-swap(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Compare ${scored.length} MCP servers by agent-readiness score, rank and check-level evidence. Built from the official MCP registry and refreshed weekly.">`, "meta description");
+swap(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Compare ${scored.length} MCP servers by agent-readiness score, rank and check-level evidence. Periodic registry snapshot (last run: ${dateShort}).">`, "meta description");
 swap(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="Compare ${scored.length} MCP servers by agent-readiness score with a canonical evidence page for every scored package.">`, "Open Graph description");
 swap(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="Compare ${scored.length} MCP servers by agent-readiness score with check-level evidence.">`, "Twitter description");
 swap(/<p class="unreachable-note">[\s\S]*?<\/p>/, `<p class="unreachable-note"><b>${data.counts.unreachable} servers were unreachable this run</b> and are intentionally not scored. Auth requirements, startup errors and timeouts are reported as unreachable rather than converted into a fake low score.</p>`, "unreachable note");
@@ -254,8 +259,8 @@ if (!html.includes('href="/agents.txt"')) {
 if (!html.includes('/_vercel/insights/script.js')) {
   html = html.replace("</head>", `${analyticsSnippet}\n</head>`);
 }
-if (!html.includes('href="/issues/"')) {
-  html = html.replace('<a href="#leaderboard">Leaderboard</a>', '<a href="#leaderboard">Leaderboard</a>\n      <a href="/issues/">Weekly</a>');
+if (!html.includes('href="/issues"')) {
+  html = html.replace('<a href="#leaderboard">Leaderboard</a>', '<a href="#leaderboard">Leaderboard</a>\n      <a href="/issues">Weekly</a>');
 }
 if (!html.includes('type="application/rss+xml"')) {
   html = html.replace(
@@ -270,14 +275,14 @@ if (missing.length) {
 }
 writeFileSync("site/index.html", html);
 
-const pageHead = ({ title, description, canonical, structuredData }) => `<!doctype html>
+const pageHead = ({ title, description, canonical, structuredData, robots = "index, follow, max-image-preview:large" }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="${esc(robots)}">
   <meta name="author" content="David Mosiah">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f2efe5">
@@ -329,7 +334,7 @@ const pageHeader = `<a class="skip-link" href="#main">Skip to content</a>
     </a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="${ORIGIN}/#leaderboard">Leaderboard</a>
-      <a href="${ORIGIN}/issues/">Weekly</a>
+      <a href="${ORIGIN}/issues">Weekly</a>
       <a href="${ORIGIN}/#method">Methodology</a>
       <a href="${ORIGIN}/#agents">For agents</a>
       <a class="nav-mark" href="https://github.com/davidmosiah/mcp-leaderboard">GitHub ↗</a>
@@ -404,7 +409,8 @@ for (const [index, result] of scored.entries()) {
     .filter((neighbor) => neighbor.npm !== result.npm)
     .map((neighbor) => `<a href="${serverUrl(neighbor.npm)}"><span>${esc(neighbor.npm)}</span><b>${neighbor.score}/100</b></a>`)
     .join("\n");
-  const document = `${pageHead({ title: `${result.npm} MCP score: ${result.score}/100 · MCP Leaderboard`, description, canonical, structuredData })}
+  const robots = index < INDEXED_TOP_SERVERS ? "index, follow, max-image-preview:large" : "noindex, follow";
+  const document = `${pageHead({ title: `${result.npm} MCP score: ${result.score}/100 · MCP Leaderboard`, description, canonical, structuredData, robots })}
 <body>
   ${pageHeader}
   <main id="main" class="directory-main">
@@ -469,7 +475,7 @@ if (editions.length) {
   }
 
   const descendingEditions = [...editions].reverse();
-  const issueIndexUrl = `${ORIGIN}/issues/`;
+  const issueIndexUrl = `${ORIGIN}/issues`;
   const issueIndexDescription = "Evidence-first weekly changes in MCP agent-readiness, generated from the complete public leaderboard run.";
   const issueIndexStructuredData = {
     "@context": "https://schema.org",
@@ -507,7 +513,7 @@ if (editions.length) {
   write(join("site", "issues", "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
     <title>MCP Scoreboard Weekly</title>
-    <link>${ORIGIN}/issues/</link>
+    <link>${ORIGIN}/issues</link>
     <description>${xmlEsc(issueIndexDescription)}</description>
     <language>en</language>
     <lastBuildDate>${new Date(latestEdition.generatedAt).toUTCString()}</lastBuildDate>
@@ -515,11 +521,12 @@ ${rssItems}
   </channel></rss>\n`);
 }
 
+const indexedServers = scored.slice(0, INDEXED_TOP_SERVERS);
 const sitemapUrls = [
   `${ORIGIN}/`,
   ...Array.from({ length: pageCount - 1 }, (_, index) => `${ORIGIN}/rankings/${index + 2}`),
-  ...scored.map((result) => serverUrl(result.npm)),
-  ...(editions.length ? [`${ORIGIN}/issues/`, ...editions.map((edition) => edition.canonicalUrl)] : [])
+  ...indexedServers.map((result) => serverUrl(result.npm)),
+  ...(editions.length ? [`${ORIGIN}/issues`, ...editions.map((edition) => edition.canonicalUrl)] : [])
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -529,7 +536,7 @@ writeFileSync("site/sitemap.xml", sitemap);
 
 const llms = `# MCP Leaderboard
 
-> A public, neutral ranking of npm-installable Model Context Protocol servers by agent-readiness. Every score comes from mcp-scorecard booting the server over stdio and evaluating check-level evidence. Refreshed weekly by a fail-closed Grok Cloud routine; nothing is hand-edited.
+> A public, neutral ranking of npm-installable Model Context Protocol servers by agent-readiness. Every score comes from mcp-scorecard booting the server over stdio and evaluating check-level evidence. Periodic registry snapshot (last run: ${dateShort}) generated by a fail-closed Grok Cloud routine; nothing is hand-edited.
 
 Updated: ${data.generatedAt}
 Corpus servers: ${data.counts.total}
@@ -542,7 +549,7 @@ Deferred servers: ${data.counts.deferred}
 - Human-readable ranking: ${ORIGIN}/
 - Complete agent-readable index: ${ORIGIN}/llms-full.txt
 - Machine-readable dataset: ${ORIGIN}/leaderboard.json
-- MCP Scoreboard Weekly: ${ORIGIN}/issues/
+- MCP Scoreboard Weekly: ${ORIGIN}/issues
 - Latest weekly evidence JSON: ${ORIGIN}/issues/latest.json
 - Weekly RSS feed: ${ORIGIN}/issues/feed.xml
 - Sitemap of canonical HTML pages: ${ORIGIN}/sitemap.xml
@@ -580,7 +587,7 @@ const agents = `# MCP Leaderboard agent entry points
 
 HOME ${ORIGIN}/
 RANKINGS ${ORIGIN}/rankings/2
-LATEST_WEEKLY ${ORIGIN}/issues/latest/
+LATEST_WEEKLY ${ORIGIN}/issues/latest
 LATEST_WEEKLY_JSON ${ORIGIN}/issues/latest.json
 DATASET ${ORIGIN}/leaderboard.json
 SUMMARY ${ORIGIN}/llms.txt
@@ -605,4 +612,4 @@ The board measures agent-readiness shape and metadata. It does not certify corre
 writeFileSync("site/agents.txt", agents);
 
 copyFileSync("data/leaderboard.json", "site/leaderboard.json");
-console.log(`rendered site/ — ${scored.length} scorecards, ${pageCount} ranking pages, generated ${dateShort}`);
+console.log(`rendered site/ — ${scored.length} scorecards (${indexedServers.length} indexed, ${scored.length - indexedServers.length} noindex), ${pageCount} ranking pages, ${sitemapUrls.length} sitemap URLs, generated ${dateShort}`);

@@ -35,13 +35,17 @@ assert.match(directoryCss, /\.weekly-edition \.movements\s*\{/,
 assert.match(directoryCss, /\.weekly-edition \.movements li\s*\{/);
 
 const root = readFileSync("site/index.html", "utf8");
-assert.match(root, /href="\/issues\/"/);
+assert.match(root, /href="\/issues"/);
+assert.doesNotMatch(root, /href="\/issues\/"/);
 const issueIndex = readFileSync("site/issues/index.html", "utf8");
+assert.match(issueIndex, /<link rel="canonical" href="https:\/\/leaderboard\.delx\.ai\/issues">/);
 assert.match(issueIndex, new RegExp(`/issues/${latestSlug}`));
 const feed = readFileSync("site/issues/feed.xml", "utf8");
+assert.match(feed, /<link>https:\/\/leaderboard\.delx\.ai\/issues<\/link>/);
 assert.match(feed, new RegExp(`<link>https://leaderboard\\.delx\\.ai/issues/${latestSlug}</link>`));
 const sitemap = readFileSync("site/sitemap.xml", "utf8");
-assert.match(sitemap, /<loc>https:\/\/leaderboard\.delx\.ai\/issues\/<\/loc>/);
+assert.match(sitemap, /<loc>https:\/\/leaderboard\.delx\.ai\/issues<\/loc>/);
+assert.doesNotMatch(sitemap, /<loc>https:\/\/leaderboard\.delx\.ai\/issues\/<\/loc>/);
 assert.match(sitemap, new RegExp(`<loc>https://leaderboard\\.delx\\.ai/issues/${latestSlug}</loc>`));
 const llms = readFileSync("site/llms.txt", "utf8");
 assert.match(llms, /MCP Scoreboard Weekly/);
