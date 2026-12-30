@@ -124,6 +124,8 @@ assert.match(robots, /User-agent: OAI-SearchBot\s+Allow: \//);
 const llms = readFileSync("site/llms.txt", "utf8");
 assert.doesNotMatch(llms, /GitHub Action/i);
 assert.doesNotMatch(llms, /refreshed weekly/i);
+assert.doesNotMatch(readFileSync("README.md", "utf8"), /refreshed weekly/i, "README.md must not claim weekly auto-refresh while paused");
+assert.doesNotMatch(readFileSync("LEADERBOARD.md", "utf8"), /refreshed weekly/i, "LEADERBOARD.md must not claim weekly auto-refresh while paused");
 assert.doesNotMatch(llms, /https:\/\/leaderboard\.delx\.ai\/issues\/(?=\s|$)/);
 assert.match(llms, /https:\/\/leaderboard\.delx\.ai\/issues(?=\s|$)/);
 assert.match(llms, new RegExp(`Scored servers: ${data.counts.scored}`));
@@ -142,3 +144,7 @@ assert.match(agents, new RegExp(`Updated: ${data.generatedAt.replace(/[.*+?^${}(
 assert.doesNotMatch(agents, /GitHub Action/i);
 
 console.log(`seo/geo gate: ok (${scored.length} detail pages, ${indexedServers.length} indexed, ${expectedCanonicalUrlCount} sitemap URLs)`);
+
+for (const path of ["README.md", "LEADERBOARD.md", "scripts/render.mjs"]) {
+  assert.doesNotMatch(readFileSync(path, "utf8"), /every public MCP server/i);
+}

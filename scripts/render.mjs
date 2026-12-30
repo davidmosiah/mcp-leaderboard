@@ -15,11 +15,11 @@ const date = data.generatedAt.slice(0, 10);
 
 const L = [];
 L.push("# 🏆 MCP Agent-Readiness Leaderboard", "");
-L.push("> Every public MCP server in the [official registry](https://registry.modelcontextprotocol.io), booted and graded by [**mcp-scorecard**](https://github.com/davidmosiah/mcp-scorecard) on 10 agent-readiness checks (schema validity, tool naming, annotations, discovery surfaces, mutation gating, and more). Scored 0–100. Auto-refreshed weekly. Nothing here is hand-edited.", "");
+L.push("> A snapshot of npm-installable servers in the [official MCP registry](https://registry.modelcontextprotocol.io). Responding servers were graded by [**mcp-scorecard**](https://github.com/davidmosiah/mcp-scorecard) on 10 agent-readiness checks (schema validity, tool naming, annotations, discovery surfaces, mutation gating, and more). Scored 0–100. Published from periodic registry snapshots. Nothing here is hand-edited.", "");
 const corpusNote = corpusSize ? ` of ${corpusSize} in the registry corpus` : "";
 L.push(`**${scored.length} servers scored**${corpusNote} · ${unreachable.length} unreachable this run · updated ${date}`, "");
 if (corpusSize && data.results.length < corpusSize) {
-  L.push("", `> ⏳ Partial sweep: ${data.results.length} of the ${corpusSize}-server corpus attempted this run (time-budgeted). Coverage completes on the next weekly refresh.`);
+  L.push("", `> ⏳ Partial sweep: ${data.results.length} of the ${corpusSize}-server corpus attempted this run (time-budgeted). Coverage completes on the next snapshot refresh.`);
 }
 const avg = scored.length ? Math.round(scored.reduce((s, r) => s + r.score, 0) / scored.length) : 0;
 const top = scored[0];

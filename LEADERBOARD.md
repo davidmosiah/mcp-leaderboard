@@ -1,6 +1,6 @@
 # 🏆 MCP Agent-Readiness Leaderboard
 
-> Every public MCP server in the [official registry](https://registry.modelcontextprotocol.io), booted and graded by [**mcp-scorecard**](https://github.com/davidmosiah/mcp-scorecard) on 10 agent-readiness checks (schema validity, tool naming, annotations, discovery surfaces, mutation gating, and more). Scored 0–100. Auto-refreshed weekly. Nothing here is hand-edited.
+> A snapshot of npm-installable servers in the [official MCP registry](https://registry.modelcontextprotocol.io). Responding servers were graded by [**mcp-scorecard**](https://github.com/davidmosiah/mcp-scorecard) on 10 agent-readiness checks (schema validity, tool naming, annotations, discovery surfaces, mutation gating, and more). Scored 0–100. Published from periodic registry snapshots. Nothing here is hand-edited.
 
 **4246 servers scored** of 7351 in the registry corpus · 3105 unreachable this run · updated 2026-08-24
 

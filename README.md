@@ -9,14 +9,14 @@
 
 <h3 align="center">
   The agent-readiness ranking of the entire public MCP ecosystem.<br>
-  Every npm server in the official registry, booted and graded — auto-refreshed weekly.
+  Periodic snapshots of npm servers in the official registry, booted and graded by <code>mcp-scorecard</code>.
 </h3>
 
 ---
 
-## 👉 [See the live leaderboard → LEADERBOARD.md](LEADERBOARD.md)
+## 👉 [See the published snapshot → LEADERBOARD.md](LEADERBOARD.md)
 
-Every public MCP server in the [official registry](https://registry.modelcontextprotocol.io) is booted over stdio and graded by [**mcp-scorecard**](https://github.com/davidmosiah/mcp-scorecard) on 10 agent-readiness checks — schema validity, tool naming, read-only annotations, discovery surfaces, mutation gating, privacy modes, and more — for a 0–100 score. A weekly Grok Cloud routine re-scores the field in an ephemeral VM and publishes only after completeness and infrastructure gates pass. Nothing is hand-edited.
+This snapshot covers npm-installable servers from the [official MCP registry](https://registry.modelcontextprotocol.io). Servers that responded over stdio were graded by [**mcp-scorecard**](https://github.com/davidmosiah/mcp-scorecard) on 10 agent-readiness checks — schema validity, tool naming, read-only annotations, discovery surfaces, mutation gating, privacy modes, and more — for a 0–100 score. The latest published snapshot is dated `2026-08-24`. Scheduled updates are paused. The data below describes that snapshot and may differ from the current packages.
 
 ## Why this exists
 
@@ -64,9 +64,9 @@ npm run run -- --targets whoop-mcp-unofficial,astral-mcp
 
 Methodology issues and corpus additions welcome via [issues](https://github.com/davidmosiah/mcp-leaderboard/issues).
 
-## Isolated score-improvement service
+## Isolated score-improvement service (retired)
 
-The public board stays a neutral evidence publication. A separately process-isolated pay-service, documented in [`docs/PAY_SERVICE.md`](docs/PAY_SERVICE.md), will accept inquiries and x402 settlement on `pay.leaderboard.delx.ai`. It is not loaded by the scoring VM, does not change rank or methodology, and is not hosted on Delx Commerce (`commerce.delx.ai` is a superseded leftover only).
+The public board stays a neutral evidence publication. The separately process-isolated pay-service documented in [`docs/PAY_SERVICE.md`](docs/PAY_SERVICE.md) (`pay.leaderboard.delx.ai`) is currently retired/inactive; the scoring pipeline never loads `pay-service/` or Delx Commerce (`commerce.delx.ai`).
 
 ## License
 
