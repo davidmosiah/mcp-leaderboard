@@ -37,10 +37,11 @@ test("1. production wiring uses createCdpFacilitatorClient and readyz requires C
   assert.match(src, /@coinbase\/cdp-sdk\/x402/);
   assert.doesNotMatch(src, /new HTTPFacilitatorClient\(\{\s*url:/);
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.equal(pkg.dependencies["@x402/core"], "2.22.0");
-  assert.equal(pkg.dependencies["@x402/evm"], "2.22.0");
-  assert.equal(pkg.dependencies["@x402/express"], "2.22.0");
-  assert.equal(pkg.dependencies["@x402/extensions"], "2.22.0");
+  assert.equal(pkg.dependencies["@x402/core"], "2.35.0");
+  assert.equal(pkg.dependencies["@x402/evm"], "2.35.0");
+  assert.equal(pkg.dependencies["@x402/express"], "2.35.0");
+  assert.equal(pkg.dependencies["@x402/extensions"], "2.35.0");
+  assert.equal(pkg.dependencies["@x402/svm"], "2.35.0");
   assert.ok(pkg.dependencies["@coinbase/cdp-sdk"]);
 
   const isolated = await startService({
